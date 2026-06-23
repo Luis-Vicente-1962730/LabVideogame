@@ -1,11 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Virus Escape</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+<div id="menu">
+    <h1>🦠 Virus Escape</h1>
+    <p>Sobrevive evitando los microorganismos.</p>
+    <button id="startBtn">JUGAR</button>
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<div id="gameOver" class="hidden">
+    <h2>Game Over</h2>
+    <p id="scoreText"></p>
+
+    <p class="message">
+        Muchas ITS pueden prevenirse.<br>
+        Infórmate y protege tu salud.
+    </p>
+
+    <button id="restartBtn">Jugar otra vez</button>
+
+    <button
+        onclick="window.open('https://ejemplo.com','_blank')">
+        Más información
+    </button>
+</div>
+
+<script src="game.js"></script>
+
 </body>
 </html>
