@@ -34,6 +34,8 @@ const tips = [
 
 let currentTip = "";
 let tipTimer = 0;
+let targetX;
+let targetY;
 
 function startGame(){
 
@@ -46,6 +48,9 @@ function startGame(){
         radius: 18
     };
 
+    targetX = player.x;
+    targetY = player.y;
+
     enemies = [];
     running = true;
     score = 0;
@@ -56,15 +61,23 @@ function startGame(){
     requestAnimationFrame(gameLoop);
 }
 
+function updatePlayer(){
+
+    player.x += (targetX - player.x) * 0.12;
+    player.y += (targetY - player.y) * 0.12;
+}
+
 function spawnEnemy(){
 
     if(!running) return;
 
     let side = Math.floor(Math.random() * 4);
 
+    const mobileFactor = canvas.width < 700 ? 0.65 : 1;
+
     let enemy = {
         radius: 20,
-        speed: 1.5 + Math.random() * 2
+        speed: (1.5 + Math.random() * 2) * mobileFactor
     };
 
     switch(side){
@@ -178,20 +191,21 @@ function drawTip(){
 
     if(tipTimer <= 0) return;
 
-    ctx.fillStyle = "rgba(0,0,0,.6)";
+    ctx.fillStyle = "rgba(0,0,0,.7)";
     ctx.fillRect(
         20,
-        canvas.height - 120,
+        60,
         canvas.width - 40,
         60
     );
 
     ctx.fillStyle = "white";
     ctx.font = "18px Arial";
+
     ctx.fillText(
         currentTip,
-        30,
-        canvas.height - 82
+        35,
+        98
     );
 }
 
@@ -210,7 +224,7 @@ function gameLoop(){
         (Date.now() - startTime) / 1000
     );
 
-    if(score > 0 && score % 20 === 0){
+    if(score > 0 && score % 10 === 0){
 
         if(tipTimer <= 0){
 
@@ -224,6 +238,8 @@ function gameLoop(){
     if(tipTimer > 0){
         tipTimer--;
     }
+
+    updatePlayer();
 
     updateEnemies();
 
@@ -266,8 +282,8 @@ function gameOver(){
 
 function movePlayer(x,y){
 
-    player.x = x;
-    player.y = y;
+    targetX = x;
+    targetY = y;
 }
 
 canvas.addEventListener("touchmove",(e)=>{
@@ -280,7 +296,7 @@ canvas.addEventListener("touchmove",(e)=>{
 
     movePlayer(
         touch.clientX,
-        touch.clientY
+        touch.clientY - 80
     );
 
 },{passive:false});
